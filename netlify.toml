@@ -1,0 +1,30 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Scheduled auto-payment check (every 2 minutes)
+[functions."check-payments"]
+  schedule = "*/2 * * * *"
+
+[[redirects]]
+  from = "/api/bot"
+  to = "/.netlify/functions/bot-webhook"
+  status = 200
+
+[[redirects]]
+  from = "/api/sales"
+  to = "/.netlify/functions/sales-webhook"
+  status = 200
+
+[[redirects]]
+  from = "/api/setup"
+  to = "/.netlify/functions/setup"
+  status = 200
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/health"
+  status = 200
